@@ -29,7 +29,7 @@ const messageSchema = new mongoose.Schema(
 
     messageType: {
       type: String,
-      enum: ["text", "system", "action"],
+      enum: ["text", "system", "action", "human", "reminder"],
       default: "text",
     },
 
