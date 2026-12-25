@@ -19,13 +19,25 @@ export function normalizeConversationList(response) {
 }
 
 export function normalizeConversationDetail(response) {
-  return (
+  const conv =
     response?.conversation ||
     response?.data?.conversation ||
     response?.data ||
     response ||
-    null
-  );
+    null;
+
+  if (!conv) return null;
+
+  const messages =
+    response?.messages ||
+    response?.data?.messages ||
+    conv?.messages ||
+    [];
+
+  return {
+    ...conv,
+    messages,
+  };
 }
 
 export function getConversationStatus(conversation) {
